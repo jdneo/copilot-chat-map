@@ -65,11 +65,11 @@ index.
 
 - `plugin.json` is the Agent Plugins v1 manifest.
 - `com.github.copilot/extensions/chat-fork-map/` contains the packaged Canvas
-  extension.
-- Root `extension.mjs` and `copilot-extension.json` keep direct extension
-  installation compatible.
-- `extensions/chat-fork-map/extension.mjs` keeps compatibility with the current
-  Awesome Copilot Canvas intake gate.
+  extension and its `extension.json` lazy-discovery manifest.
+- Root `extension.mjs`, `extension.json`, and `copilot-extension.json` keep
+  direct extension installation compatible.
+- `extensions/chat-fork-map/extension.mjs` and `extension.json` keep
+  compatibility with the current Awesome Copilot Canvas intake gate.
 
 ## Usage
 
