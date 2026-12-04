@@ -106,6 +106,7 @@ test("replaces managed user extension files without touching native sessions", a
             /createCanvas/,
         );
         const sourceFiles = await readdir(extensionSource);
+        assert.ok(sourceFiles.includes("extension.json"));
         for (const fileName of sourceFiles) {
             assert.deepEqual(
                 await readFile(path.join(destination, fileName)),

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "chat-fork-map",
+      "displayName": "Conversation Fork Map",
+      "description": "Visualize a local Conversation Family and create CLI-only child sessions from completed Turn Nodes; use instance chat-fork-map-current to focus and refresh the same panel.",
+      "actions": [
+        {
+          "name": "refresh_map",
+          "description": "Refresh the local Conversation Family and report its latest map state."
+        },
+        {
+          "name": "fork_from_turn",
+          "description": "Fork an available local family session from a completed Turn Node into a CLI-only child session.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "operationId",
+              "sessionId",
+              "turnId"
+            ],
+            "properties": {
+              "operationId": {
+                "type": "string",
+                "description": "A stable unique ID reused for retries of this exact submission."
+              },
+              "sessionId": {
+                "type": "string",
+                "description": "The source local family session ID."
+              },
+              "turnId": {
+                "type": "string",
+                "description": "The user event ID of the completed Turn Node."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "name": "fork-map",
+      "description": "Open the Conversation Fork Map for this session"
+    }
+  ]
+}

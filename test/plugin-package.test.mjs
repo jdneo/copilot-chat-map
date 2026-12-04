@@ -99,4 +99,23 @@ test("packages the Canvas as an Agent Plugins v1 client extension", async () => 
         intakeEntry,
         /\.\.\/\.\.\/com\.github\.copilot\/extensions\/chat-fork-map\/extension\.mjs/,
     );
+
+    const directExtensionManifest = await readJson("extension.json");
+    const intakeExtensionManifest = await readJson(
+        "extensions",
+        "chat-fork-map",
+        "extension.json",
+    );
+    const packagedExtensionManifest = await readJson(
+        "com.github.copilot",
+        "extensions",
+        "chat-fork-map",
+        "extension.json",
+    );
+    assert.equal(packagedExtensionManifest.schemaVersion, 1);
+    assert.equal(packagedExtensionManifest.initialization, "module");
+    assert.equal(packagedExtensionManifest.canvases?.[0]?.id, "chat-fork-map");
+    assert.equal(packagedExtensionManifest.commands?.[0]?.name, "fork-map");
+    assert.deepEqual(directExtensionManifest, packagedExtensionManifest);
+    assert.deepEqual(intakeExtensionManifest, packagedExtensionManifest);
 });
